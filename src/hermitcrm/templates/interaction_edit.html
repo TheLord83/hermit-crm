@@ -10,7 +10,7 @@
 {{ m.attachment_chips(company, attachments) }}
 {% for a in attachments %}
 <form method="post" action="/companies/{{ company.slug }}/interactions/{{ id }}/attachments/{{ a.file | urlencode }}/delete" class="inline">
-  <button type="submit" onclick="return confirm({{ _('Remove %(name)s from this interaction? It is deleted from the folder when nothing else uses it; git keeps its history.', name=a.name) | tojson | forceescape }})">{% trans name=a.name %}Remove {{ name }}{% endtrans %}</button>
+  <button type="submit" onclick="return confirm({{ _('Remove %(name)s from this interaction? It is deleted from the folder when nothing else uses it; git keeps its history.', name=a.name) | plain | tojson | forceescape }})">{% trans name=a.name %}Remove {{ name }}{% endtrans %}</button>
 </form>
 {% endfor %}
 {% endif %}

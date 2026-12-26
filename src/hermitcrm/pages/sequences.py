@@ -35,6 +35,7 @@ from starlette.datastructures import QueryParams
 
 from .. import enrolments, messaging, outreach, seqrun, seqtoday, sequences, suppress  # noqa: F401  (seqtoday registers)
 from .. import mailboxes, seqedit
+from .. import i18n
 from ..i18n import gettext as _, ngettext
 from ..store import load_config
 from ._ctx import ctx
@@ -203,6 +204,7 @@ async def enrol_post(request: Request, csrf_token: str = Form(""), sequence: str
         + [("anyway", a) for a in anyway]))
     refs = list(dict.fromkeys(contact))[:MAX_ENROL]
 
+    @i18n.english()         # the rows' reasons and warnings are saved with the enrolment
     def work():
         plan = seqrun.preview(c.store, sequence, refs, anyway=anyway, config=c.config)
         return plan, (seqrun.enrol(c.store, plan) if plan.rows else [])
@@ -213,7 +215,7 @@ async def enrol_post(request: Request, csrf_token: str = Form(""), sequence: str
         return _flashed(again, _("Not enrolled: %(why)s") % {"why": exc})
     if not made:
         names = _names(c.store, [r.record for r in plan.left_out])
-        why = "; ".join(f"{names[r.record][0]}: {r.reason}" for r in plan.left_out[:5])
+        why = "; ".join(f"{names[r.record][0]}: {i18n.stored(r.reason)}" for r in plan.left_out[:5])
         return _flashed(again, (_("Nobody enrolled. %(why)s") % {"why": why}).rstrip())
     done = _("Enrolled %(count)s") % {"count": len(made)}
     left = _(" (%(count)s left out)") % {"count": len(plan.left_out)} if plan.left_out else ""
@@ -329,7 +331,7 @@ def _preparing_state(request: Request, e: enrolments.Enrolment) -> dict:
     if job is not None:
         return {"state": "running", "job": job, "text": _("being prepared")}
     if e.stop_note:
-        return {"state": "failed", "job": None, "text": e.stop_note}
+        return {"state": "failed", "job": None, "text": i18n.stored(e.stop_note)}
     return {"state": "idle", "job": None,
             "text": _("not prepared (interrupted, or the AI was not available)")}
 

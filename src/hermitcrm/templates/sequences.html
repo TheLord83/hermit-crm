@@ -140,7 +140,7 @@
   <tr>
     <td data-label="{{ _('Who') }}">{{ who(r) }}</td>
     <td data-label="{{ _('Sequence') }}"><a href="/sequences/{{ r.e.id }}">{{ r.e.name or r.e.sequence }}</a></td>
-    <td data-label="{{ _('How it ended') }}">{% if r.e.state == 'finished' %}{{ _('every step behind') }}{% else %}{% trans reason=r.e.stop_reason | replace('-', ' ') %}stopped: {{ reason }}{% endtrans %}{% if r.e.decline_reason %} ({{ r.e.decline_reason | replace('-', ' ') }}){% endif %}{% endif %}{% if r.e.stop_note %}<br><span class="small">{{ r.e.stop_note }}</span>{% endif %}</td>
+    <td data-label="{{ _('How it ended') }}">{% if r.e.state == 'finished' %}{{ _('every step behind') }}{% else %}{% trans reason=r.e.stop_reason | replace('-', ' ') %}stopped: {{ reason }}{% endtrans %}{% if r.e.decline_reason %} ({{ r.e.decline_reason | replace('-', ' ') }}){% endif %}{% endif %}{% if r.e.stop_note %}<br><span class="small">{{ r.e.stop_note | stored }}</span>{% endif %}</td>
     <td data-label="{{ _('When') }}">{{ fmt_date(r.e.finished) if r.e.finished else '' }}</td>
   </tr>
   {% endfor %}
@@ -163,7 +163,7 @@
   <div class="sequence-def-actions">
     <a class="button secondary" href="/sequences/library/{{ s.id }}/edit">{{ _('Edit') }}</a>
     {% if o in ('folder', 'override') %}
-    <form method="post" action="/sequences/library/{{ s.id }}/remove" class="inline" onsubmit="return confirm({{ ((_('Go back to the shipped version of %(name)s?', name=s.name) if o == 'override' else _('Remove %(name)s from sequences.toml?', name=s.name)) ~ ((' ' ~ (_('%(count)s open enrolments keep running from their own copy of the steps.', count=in_use[s.id]) if in_use[s.id] != 1 else _('%(count)s open enrolment keeps running from its own copy of the steps.', count=in_use[s.id]))) if in_use.get(s.id) else '')) | tojson | forceescape }})">
+    <form method="post" action="/sequences/library/{{ s.id }}/remove" class="inline" onsubmit="return confirm({{ ((_('Go back to the shipped version of %(name)s?', name=s.name) if o == 'override' else _('Remove %(name)s from sequences.toml?', name=s.name)) ~ ((' ' ~ (_('%(count)s open enrolments keep running from their own copy of the steps.', count=in_use[s.id]) if in_use[s.id] != 1 else _('%(count)s open enrolment keeps running from its own copy of the steps.', count=in_use[s.id]))) if in_use.get(s.id) else '')) | plain | tojson | forceescape }})">
       <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
       <input type="hidden" name="base" value="{{ base }}">
       {% if in_use.get(s.id) %}<label class="check"><input type="checkbox" name="remove_ok" value="1"> {{ _('Remove anyway') }}</label>{% endif %}

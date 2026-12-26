@@ -1958,7 +1958,7 @@ def move(store: Store, approach: str, lesson: str, part: str) -> Lesson:
         return {part, *([where[0]] if where else [])}
 
     _write_lessons(store, approach, change,
-                   f"learn: moved lesson to {PART_TITLES[part]} for {approach}: "
+                   f"learn: moved lesson to {dict(playbook.LESSONS)[part]} for {approach}: "
                    f"{_short(found.text, 60)}")
     return Lesson(found.id, part, found.text)
 

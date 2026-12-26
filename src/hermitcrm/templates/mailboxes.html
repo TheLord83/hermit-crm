@@ -35,7 +35,7 @@
           <button type="submit" class="secondary" data-busy="{{ _('Sending') }}&hellip;">{{ _('Test') }}</button>
         </form>
         {% if not r.remove %}
-        <form method="post" action="/settings/mailboxes/{{ r.id }}/remove" class="inline" onsubmit="return confirm({{ (_('Remove mailbox %(name)s? Its app password in .secrets.toml is deleted too.', name=r.id)) | tojson | forceescape }})">
+        <form method="post" action="/settings/mailboxes/{{ r.id }}/remove" class="inline" onsubmit="return confirm({{ (_('Remove mailbox %(name)s? Its app password in .secrets.toml is deleted too.', name=r.id)) | plain | tojson | forceescape }})">
           <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
           <button type="submit" class="secondary">{{ _('Remove') }}</button>
         </form>

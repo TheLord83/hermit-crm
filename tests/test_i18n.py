@@ -22,6 +22,7 @@ import ast
 import json
 import re
 import struct
+from html import unescape
 from pathlib import Path
 
 import pytest
@@ -101,6 +102,7 @@ def demo(tmp_path: Path, language: str = "auto"):
     app.state.calendar_url = lambda refresh=False: ""
     return folder, app, TestClient(app, follow_redirects=False)
 
+STATIC = Path(__file__).resolve().parent.parent / "src" / "hermitcrm" / "static"
 
 # --------------------------------------------------------------- which language
 
@@ -264,22 +266,108 @@ def test_a_language_without_a_catalog_is_refused(tmp_path, monkeypatch):
 # ------------------------------------------------------------------ the catalogs
 
 
+def po_entries(path: Path) -> dict[str, str]:
+    """msgid -> msgstr of a .po, a plural as gettext stores it (NUL separated)."""
+    entries: dict[str, str] = {}
+    for block in re.split(r"\n\s*\n", path.read_text(encoding="utf-8")):
+        fields: dict[str, str] = {}
+        field = ""
+        for line in block.splitlines():
+            if line.startswith("#"):
+                continue
+            keyword, _, rest = line.partition(" ")
+            if not line.startswith('"'):
+                field, line = keyword, rest
+            fields[field] = fields.get(field, "") + ast.literal_eval(line)
+        if "msgid" not in fields:
+            continue
+        plural = [fields[k] for k in sorted(fields) if k.startswith("msgstr[")]
+        if "msgid_plural" in fields:
+            entries[fields["msgid"] + "\0" + fields["msgid_plural"]] = "\0".join(plural)
+        else:
+            entries[fields["msgid"]] = fields["msgstr"]
+    return entries
+
+
+def mo_entries(path: Path) -> dict[str, str]:
+    data = path.read_bytes()
+    _magic, _version, count, ids, strings = struct.unpack("<5I", data[:20])
+
+    def text(table: int, n: int) -> str:
+        length, start = struct.unpack("<2I", data[table + 8 * n:table + 8 * n + 8])
+        return data[start:start + length].decode("utf-8")
+    return {text(ids, n): text(strings, n) for n in range(count)}
+
+
 def test_every_po_has_a_compiled_mo():
     """A catalog that was edited without `pybabel compile` is a catalog that
-    never reaches the page (docs/i18n.md)."""
+    never reaches the page (docs/i18n.md). The contents are compared: a git
+    checkout gives both files the time of the checkout, in any order."""
     if not LOCALES.is_dir():
         pytest.skip("no catalogs yet")
     for po in sorted(LOCALES.glob("*/LC_MESSAGES/*.po")):
         mo = po.with_suffix(".mo")
         assert mo.is_file(), f"{po} has no compiled {mo.name}"
-        assert mo.stat().st_mtime >= po.stat().st_mtime, \
-            f"{mo} is older than {po}: run `uv run pybabel compile -d src/hermitcrm/locales`"
+        wanted = {k: v for k, v in po_entries(po).items() if k and v.strip("\0")}
+        compiled = {k: v for k, v in mo_entries(mo).items() if k}
+        assert compiled == wanted, \
+            f"{mo} is not {po} compiled: run `uv run pybabel compile -d src/hermitcrm/locales`"
+
+
+# ---------------------------------------------------- names in confirm() dialogs
+
+
+def test_a_name_in_a_confirm_dialog_reads_as_typed(tmp_path):
+    """`_()` escapes a variable for HTML; a dialog is not HTML."""
+    _, app, _client = demo(tmp_path)
+    env = app.state.templates.env if hasattr(app.state, "templates") else None
+    if env is None:
+        from jinja2 import Environment
+        env = Environment(autoescape=True)
+        i18n.install_jinja(env)
+    name = """Sinéad O'Brien & "Co" </script>"""
+    out = env.from_string(
+        """<a onclick="return confirm({{ _('Remove %(name)s?', name=n) | plain | tojson"""
+        """ | forceescape }})">""").render(n=name)
+    assert "</script>" not in out and out.count('"') == 2      # still inside the attribute
+    script = unescape(out[len('<a onclick="return confirm('):-len(')">')])
+    assert json.loads(script) == f"Remove {name}?"
+
+
+def test_every_dialog_with_a_variable_is_plain():
+    """A translated text with a variable in confirm() goes through `plain`."""
+    for page in sorted((STATIC.parent / "templates").glob("*.html")):
+        for call in re.findall(r"confirm\(\{\{(.*?)\}\}\)", page.read_text(encoding="utf-8"), re.S):
+            if re.search(r"%\(\w+\)s|_confirm|confirm_text", call):
+                assert "| plain | tojson" in call, f"{page.name}: {call.strip()[:90]}"
+
+
+# ------------------------------------------------------ what is saved is English
+
+
+def test_saved_text_is_english_and_shown_in_the_language_of_the_page(german):
+    write_mo(german, "de", {"paused by you": "von dir pausiert"})
+    i18n._catalog.cache_clear()
+
+    @i18n.english()
+    def write() -> str:
+        return i18n.gettext("paused by you")
+
+    token = i18n.set_language("de")
+    try:
+        assert write() == "paused by you"
+        assert i18n.current() == "de"                      # and back afterwards
+        assert i18n.stored("paused by you") == "von dir pausiert"
+        assert i18n.stored("my own <note> 100%") == "my own <note> 100%"
+        assert i18n.stored("") == "" and i18n.stored(None) == ""
+    finally:
+        i18n.reset_language(token)
+        i18n._catalog.cache_clear()
 
 
 # ----------------------------------------------------------- the scripts' text
 
 
-STATIC = Path(__file__).resolve().parent.parent / "src" / "hermitcrm" / "static"
 BOOKMARKLETS = {"i18n.js", "bookmarklet.js", "conversation-bookmarklet.js"}
 JS_T_CALL = re.compile(r"""\bt\(\s*(['"])((?:\\.|(?!\1).)*)\1""")
 

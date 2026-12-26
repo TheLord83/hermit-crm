@@ -9,7 +9,7 @@
 <span class="sequence-step-n">{% trans n=s.run.n %}Step {{ n }}{% endtrans %}</span> {{ s.run.type }}{% if s.run.action %} {{ s.run.action }}{% endif %}{% if s.run.mode %} ({{ s.run.mode }}){% endif %}{% if s.ai %} <span class="tag">{{ _('AI') }}</span>{% elif s.item %} <span class="tag">{{ _('template') }}</span>{% endif %}
 <span class="small">
   {%- if s.run.state == 'done' %} {{ _('done') }}{% if s.run.done %} {{ fmt_date(s.run.done) }}{% endif %}
-  {%- elif s.run.state == 'skipped' %} {{ _('skipped') }}{% if s.run.note %}: {{ s.run.note }}{% endif %}
+  {%- elif s.run.state == 'skipped' %} {{ _('skipped') }}{% if s.run.note %}: {{ s.run.note | stored }}{% endif %}
   {%- elif s.run.state == 'due' %} {{ _('due') }} {{ fmt_date(s.date) if s.date }}
   {%- elif s.date %} {{ _('earliest') }} {{ fmt_date(s.date) }}{% endif %}
 </span>
@@ -27,7 +27,7 @@
   <header class="sequence-card-head">
     <h3 id="who-{{ e.id }}">{% if c.contact %}<a href="/companies/{{ e.company }}/contacts/{{ e.contact }}">{{ c.contact.name }}</a>{% else %}{{ e.record }}{% endif %}
       {% if c.company %}<span class="small">{{ c.company.name }}</span>{% endif %}</h3>
-    <p class="small">{{ e.name or e.sequence }} &middot; {{ e.language }} &middot; {{ e.state }}{% if e.stop_note and e.state != 'preparing' %}: {{ e.stop_note }}{% endif %}{% if e.approach %} &middot; {% trans name=e.approach %}approach {{ name }}{% endtrans %}{% endif %} &middot; <a href="/sequences/{{ e.id }}">{{ e.id }}</a></p>
+    <p class="small">{{ e.name or e.sequence }} &middot; {{ e.language }} &middot; {{ e.state }}{% if e.stop_note and e.state != 'preparing' %}: {{ e.stop_note | stored }}{% endif %}{% if e.approach %} &middot; {% trans name=e.approach %}approach {{ name }}{% endtrans %}{% endif %} &middot; <a href="/sequences/{{ e.id }}">{{ e.id }}</a></p>
   </header>
 
   {% if c.preparing %}
@@ -148,7 +148,7 @@
 <article class="sequence-card card sequence-reapprove" id="reapprove-{{ e.id }}" aria-labelledby="reapprove-who-{{ e.id }}">
   <header class="sequence-card-head">
     <h3 id="reapprove-who-{{ e.id }}">{{ _('Read and approve again:') }} {% if c.contact %}<a href="/companies/{{ e.company }}/contacts/{{ e.contact }}">{{ c.contact.name }}</a>{% else %}{{ e.record }}{% endif %}{% if c.company %} <span class="small">{{ c.company.name }}</span>{% endif %}</h3>
-    <p class="small">{{ e.name or e.sequence }} &middot; {{ e.state }}{% if e.stop_note %}: {{ e.stop_note }}{% endif %}. {{ _('These texts changed after you approved them (an edit to the file, or the address they go to). Nothing of them is sent until you approve them again.') }}</p>
+    <p class="small">{{ e.name or e.sequence }} &middot; {{ e.state }}{% if e.stop_note %}: {{ e.stop_note | stored }}{% endif %}. {{ _('These texts changed after you approved them (an edit to the file, or the address they go to). Nothing of them is sent until you approve them again.') }}</p>
   </header>
   {% for ch in c.changed %}{% set item = ch.item %}
   <section class="sequence-step">

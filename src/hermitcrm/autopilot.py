@@ -56,7 +56,7 @@ from pathlib import Path
 
 from . import routines
 from .enrich import EnrichError
-from .i18n import gettext as _
+from .i18n import english, gettext as _
 from .models import fmt_date, fmt_datetime, parse_datetime
 from .send import runtime_dir
 
@@ -341,6 +341,7 @@ def _draft(store, routine: routines.Routine, ai, config: dict, now: datetime,
         raise routines.RoutineError(f"the AI tool failed: {failed[0]}")
 
 
+@english()
 def run(store, config: dict | None = None, apply: bool = False, enricher=None,
         now: datetime | None = None) -> list[str]:
     """Every part that is switched on, after the user's routines. Returns the

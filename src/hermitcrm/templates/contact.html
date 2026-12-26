@@ -129,7 +129,7 @@
       <h2>{{ _('Opted out') }}</h2>
       <form method="post" action="/companies/{{ company.slug }}/contacts/{{ contact.slug }}/opt-out" class="inline">
         <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-        <button type="submit" class="secondary" title="{{ _('They asked not to be written to: their email address goes on the suppression list and their open outreach items are skipped') }}" onclick="return confirm({{ _('Put %(name)s\'s email address on the suppression list? Nothing more is sent to it, and their open outreach items are skipped.', name=contact.name) | tojson | forceescape }})">{{ _('Opted out') }}</button>
+        <button type="submit" class="secondary" title="{{ _('They asked not to be written to: their email address goes on the suppression list and their open outreach items are skipped') }}" onclick="return confirm({{ _('Put %(name)s\'s email address on the suppression list? Nothing more is sent to it, and their open outreach items are skipped.', name=contact.name) | plain | tojson | forceescape }})">{{ _('Opted out') }}</button>
         <span class="small">{{ _('They asked not to be written to: their email address goes on the suppression list.') }}</span>
       </form>
     </section>
@@ -151,7 +151,7 @@
       {% set open_tasks = contact.tasks | rejectattr('done') | list %}
       {% set confirm_text %}{% trans name=contact.name %}Delete {{ name }}?{% endtrans %}{% if interactions %} {% trans count=interactions | length, company=company.name %}Their {{ count }} interaction(s) stay on {{ company }} without a contact.{% endtrans %}{% endif %}{% if open_tasks %} {% trans count=open_tasks | length %}Their {{ count }} open task(s) go with them.{% endtrans %}{% endif %}{% endset %}
       <form method="post" action="/companies/{{ company.slug }}/contacts/{{ contact.slug }}/delete" class="danger">
-        <button type="submit" onclick="return confirm({{ confirm_text | tojson | forceescape }})">{{ _('Delete contact') }}</button>
+        <button type="submit" onclick="return confirm({{ confirm_text | plain | tojson | forceescape }})">{{ _('Delete contact') }}</button>
         <span class="small">{% if interactions %}{% trans count=interactions | length, company=company.name %}{{ count }} interaction(s) stay on {{ company }}, without a contact.{% endtrans %}{% else %}{{ _('No interactions are linked to this contact.') }}{% endif %}</span>
       </form>
     </section>

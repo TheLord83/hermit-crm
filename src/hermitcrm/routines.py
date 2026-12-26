@@ -50,7 +50,7 @@ from . import filters, followups, messaging, task_types
 from . import stages as stages_mod
 from . import fields as fields_mod
 from .enrich import EnrichError
-from .i18n import gettext as _, ngettext
+from .i18n import english, gettext as _, ngettext
 from .models import (
     ValidationError, fmt_date, fmt_datetime, parse_datetime, slugify, unique_slug,
 )
@@ -984,6 +984,7 @@ class RunResult:
         return text + (f", {self.skipped} skipped" if self.skipped else "")
 
 
+@english()
 def run(store: Store, routine: Routine, apply: bool = False, enricher=None,
         config: dict | None = None, now: datetime | None = None) -> RunResult:
     """One routine. Without apply: who it would pick, with no AI and no writes.
@@ -1065,6 +1066,7 @@ def try_first(store: Store, routine: Routine, enricher=None, config: dict | None
     return pick, ask_ai(store, routine, pick, enricher, config)
 
 
+@english()
 def run_all(store: Store, config: dict | None = None, apply: bool = False, enricher=None,
             names: list[str] | None = None) -> list[str]:
     """Every routine that is on (or the ones named), each on its own: one that fails

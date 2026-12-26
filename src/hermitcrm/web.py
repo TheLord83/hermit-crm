@@ -5708,8 +5708,8 @@ def create_app(root: Path, config: dict | None = None,
         stop = {**form, "left": 0}
         try:
             level = outreach.research_level(config, form["research"])
-            selection = await run_in_threadpool(
-                outreach.select, store, where=outreach_where(form["where"]),
+            selection = await run_in_threadpool(      # its warnings are saved on the item
+                i18n.english()(outreach.select), store, where=outreach_where(form["where"]),
                 channel=form["channel"], kind=kind, limit=1 if contact else form["left"],
                 approach=form["approach"],
                 contacts=[contact] if contact else None, config=config,
@@ -5721,7 +5721,7 @@ def create_app(root: Path, config: dict | None = None,
             return flashed(back, _("Not built: %(reason)s") % {"reason": selection.gate})
         if not selection.picked and contact and selection.excluded:
             cand = selection.excluded[0]
-            text = _("Not built: %(reason)s.") % {"reason": cand.reason}
+            text = _("Not built: %(reason)s.") % {"reason": i18n.stored(cand.reason)}
             if cand.overridable:   # back to the panel with what was chosen, and the button
                 # `kind` is carried as typed: the page form turns a reply into a first touch.
                 carry = outreach_query(stop, contact=contact, language=language,
@@ -6186,7 +6186,8 @@ def create_app(root: Path, config: dict | None = None,
 
         try:
             if what == "check":
-                why_not = outreach_ai_problem()   # "" when the AI can be asked
+                with i18n.english():              # saved as a flag on the item
+                    why_not = outreach_ai_problem()   # "" when the AI can be asked
                 item, found = await run_in_threadpool(
                     outreach.save_text, store, item.id, subject, body, pitch,
                     None if why_not else outreach.AICritic(store, app.state.enricher.with_tier("medium")),

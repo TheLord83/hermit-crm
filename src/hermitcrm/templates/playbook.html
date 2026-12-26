@@ -71,8 +71,8 @@
       <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="approach" value="{{ approach.name }}">
       <button type="submit" title="{{ _('A new approach with everything of this one, to change what differs') }}">{{ _('Duplicate this approach') }}</button>
     </form>
-    {% if approaches | length > 1 %}{% set delete_confirm %}{% trans name=approach.name | safe %}Delete the approach {{ name }} and everything in it? It stays in the git history.{% endtrans %}{% endset %}
-    <form method="post" action="/settings/playbook/delete" class="inline" onsubmit="return confirm({{ delete_confirm | tojson | forceescape }})">
+    {% if approaches | length > 1 %}{% set delete_confirm %}{% trans name=approach.name %}Delete the approach {{ name }} and everything in it? It stays in the git history.{% endtrans %}{% endset %}
+    <form method="post" action="/settings/playbook/delete" class="inline" onsubmit="return confirm({{ delete_confirm | plain | tojson | forceescape }})">
       <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="approach" value="{{ approach.name }}">
       <button type="submit" class="danger">{{ _('Delete this approach') }}</button>
     </form>

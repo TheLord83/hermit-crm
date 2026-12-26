@@ -61,7 +61,7 @@ from pathlib import Path
 
 from . import attachments as attachments_mod
 from . import dateformat, mailtls, messaging, outreach, playbook, secrets, sendplan, suppress
-from .i18n import gettext as _, ngettext
+from .i18n import english, gettext as _, ngettext
 from .models import do_not_contact, normalise_email, valid_email
 from .store import Store, load_config
 
@@ -1588,6 +1588,7 @@ MAY_HAVE_GONE_OUT = ("Hermit stopped while sending it ({error}); it may have gon
                      "Look in Sent in your mail app before you send it again")
 
 
+@english()
 def deliver(store: Store, item_id: str, *, settings: SendSettings, now: datetime | None = None,
             scheduled: bool = True, smtp_factory=None, imap_factory=None,
             password: str | None = None, config: dict | None = None,

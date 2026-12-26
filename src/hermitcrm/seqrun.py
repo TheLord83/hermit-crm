@@ -33,7 +33,7 @@ from pathlib import Path
 
 from . import calling, enrolments, messaging, outreach, seqengine, sequences
 from .enrolments import Enrolment, StepRun
-from .i18n import gettext as _, ngettext
+from .i18n import N_, english, gettext as _, ngettext
 from .seqengine import add_working_days
 from .models import unique_slug
 from .store import Store, load_config
@@ -560,6 +560,7 @@ def _draft_step(store: Store, e: Enrolment, run: StepRun, company, contact, appr
     return item
 
 
+@english()
 def prepare(store: Store, enrolment_id: str, researcher, drafter, *,
             config: dict | None = None, now: datetime | None = None) -> Enrolment:
     """Research the contact and draft every AI step of a `preparing` enrolment;
@@ -1388,7 +1389,8 @@ def reapprove(store: Store, enrolment_id: str, *, now: datetime | None = None,
             item.checks, item.send_error, item.send_note = [], "", ""
         if e.state == "paused" and (e.stop_note in (NEVER_APPROVED, CHANGED_AFTER_APPROVAL)
                                     or _moved_note(e.stop_note)):
-            why = _crm_refusal(store, e)
+            with english():             # saved in the file
+                why = _crm_refusal(store, e)
             if why:
                 e.stop_note = why
             else:
@@ -1435,7 +1437,7 @@ def pause(store: Store, enrolment_id: str, note: str = "") -> Enrolment:
         if not _ooo_paused(e):
             _need(e, "active", doing=_("paused"))
         items = _unqueue(store, e)
-        e.state, e.stop_note, e.paused_until = "paused", note or _("paused by you"), None
+        e.state, e.stop_note, e.paused_until = "paused", note or N_("paused by you"), None
         _commit(store, f"sequence: {e.id} paused", e, items)
     return e
 
@@ -1443,6 +1445,7 @@ def pause(store: Store, enrolment_id: str, note: str = "") -> Enrolment:
 OOO_LEFT_NOTE = "out of office: they may have left the company"
 
 
+@english()
 def pause_for_auto_reply(store: Store, enrolment_id: str, message_id: str,
                          until: date | None, *, note: str = "",
                          now: datetime | None = None) -> Enrolment | None:
@@ -1622,6 +1625,7 @@ def problems(root: Path | str) -> list[str]:
     return out
 
 
+@english()
 def stop_for_stage(store: Store, slug: str, stage: str, keep_drafts: bool) -> list[str]:
     """The company moved to a closed or parked stage: its open enrolments stop
     (reason `stage`), or with `keep_drafts` its active ones pause, the same
@@ -1754,7 +1758,7 @@ def step_done(store: Store, enrolment_id: str, *, step: int | None = None,
             items.append(item)
         current.state, current.done = ("skipped" if skipped else "done"), now
         current.note = " ".join((note or "").split()) or (
-            _("skipped by you") if skipped else "")
+            N_("skipped by you") if skipped else "")
         e.step = current.n + 1
         _commit(store, f"sequence: {e.id} step {current.n} "
                        f"{'skipped' if skipped else 'done'}", e, items)
@@ -2088,6 +2092,7 @@ def _apply(store: Store, e: Enrolment, effects, now: datetime, lines: list[str])
             return
 
 
+@english()
 def run(root: Path | str, *, now: datetime | None = None, dry_run: bool = False,
         store: Store | None = None, only: str = "") -> list[str]:
     """One run over the open enrolments: what changed, one line each,
@@ -2184,6 +2189,7 @@ def send_check(store: Store, item: outreach.Item, now: datetime) -> str:
     return ""
 
 
+@english()
 def after_hold(store: Store, item_id: str, reason: str, now: datetime, *,
                replied: bool = False) -> None:
     """A sequence mail was held or failed (it is back to `planned` already): stop

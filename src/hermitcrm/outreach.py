@@ -104,7 +104,7 @@ from . import attachments as attachments_mod
 from . import followups, frameworks, messaging, playbook, suppress
 from .enrich import WEB_ONLY, EnrichError
 from .frameworks import HOUSE, Framework
-from .i18n import gettext as _
+from .i18n import english, gettext as _
 from .models import normalise_rule as clean_rule
 from .models import (
     DO_NOT_CONTACT, INTERESTED, ValidationError, do_not_contact, fmt_datetime,
@@ -3947,6 +3947,7 @@ def edit_steps(item: Item) -> list[dict]:
     return steps
 
 
+@english()
 def _critic_on_edit(store: Store, item: Item, critic: Critic | None, config: dict | None,
                     why_not: str) -> None:
     """"Check again" asks the critic about the text as it is now (scores only: no

@@ -205,7 +205,7 @@
         <form method="post" action="/companies/{{ r.company.slug }}/contacts/{{ r.contact.slug }}/opt-out" class="inline">
           <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
           <input type="hidden" name="back" value="/outreach?tab=replies">
-          <button type="submit" class="secondary" title="{% trans email=r.contact.email %}They asked not to be written to: {{ email }} goes on the suppression list and their open outreach items are skipped{% endtrans %}" onclick="return confirm({{ _('Put %(email)s on the suppression list? Nothing more is sent to it.', email=r.contact.email) | tojson | forceescape }})">{{ _('Opted out') }}</button>
+          <button type="submit" class="secondary" title="{% trans email=r.contact.email %}They asked not to be written to: {{ email }} goes on the suppression list and their open outreach items are skipped{% endtrans %}" onclick="return confirm({{ _('Put %(email)s on the suppression list? Nothing more is sent to it.', email=r.contact.email) | plain | tojson | forceescape }})">{{ _('Opted out') }}</button>
         </form>
       {% endif %}
       {% endcall %}
@@ -482,7 +482,7 @@
   {{ skip_panel(i) }}
   {{ history(card) }}
   {% elif i.state == 'ready' %}
-  {% if i.send_note %}<p class="small warning outreach-held">{% trans why=i.send_note %}Held back: {{ why }}{% endtrans %}</p>{% endif %}
+  {% if i.send_note %}<p class="small warning outreach-held">{% trans why=i.send_note | stored %}Held back: {{ why }}{% endtrans %}</p>{% endif %}
   {% if i.channel == 'email' %}<p><strong>{{ i.subject }}</strong></p>{% endif %}{% if i.state in ('queued', 'ready') %}{% set from_ = mail_from(i) %}{% if from_ %}<p class="small mail-from">{{ from_ }}</p>{% endif %}{% endif %}
   <pre class="outreach-text" id="body-{{ i.id }}">{{ i.body }}</pre>
   {% if i.pitch %}<p class="small">{{ _('after they accept') }}</p><pre class="outreach-text">{{ i.pitch }}</pre>{% endif %}
@@ -528,9 +528,9 @@
   {% elif i.state in ('queued', 'failed') %}
   {% if i.channel == 'email' %}<p><strong>{{ i.subject }}</strong></p>{% endif %}
   {% if i.state == 'queued' %}
-  <p class="send-when"><strong>{% if i.send_at %}{% trans when=i.send_at.strftime('%a') ~ ' ' ~ fmt_date(i.send_at) ~ ', ' ~ i.send_at.strftime('%H:%M') %}Goes out {{ when }}{% endtrans %}{% else %}{{ _('No free slot in the next 60 days') }}{% endif %}</strong>{% if i.send_error %} <span class="small warning">{% trans why=i.send_error %}last try: {{ why }}{% endtrans %}</span>{% endif %}</p>{% if i.state in ('queued', 'ready') %}{% set from_ = mail_from(i) %}{% if from_ %}<p class="small mail-from">{{ from_ }}</p>{% endif %}{% endif %}
+  <p class="send-when"><strong>{% if i.send_at %}{% trans when=i.send_at.strftime('%a') ~ ' ' ~ fmt_date(i.send_at) ~ ', ' ~ i.send_at.strftime('%H:%M') %}Goes out {{ when }}{% endtrans %}{% else %}{{ _('No free slot in the next 60 days') }}{% endif %}</strong>{% if i.send_error %} <span class="small warning">{% trans why=i.send_error | stored %}last try: {{ why }}{% endtrans %}</span>{% endif %}</p>{% if i.state in ('queued', 'ready') %}{% set from_ = mail_from(i) %}{% if from_ %}<p class="small mail-from">{{ from_ }}</p>{% endif %}{% endif %}
   {% else %}
-  <p class="warning-box">{% trans why=i.send_error %}Not sent: {{ why }}{% endtrans %}</p>
+  <p class="warning-box">{% trans why=i.send_error | stored %}Not sent: {{ why }}{% endtrans %}</p>
   {% endif %}
   <pre class="outreach-text" id="body-{{ i.id }}">{{ i.body }}</pre>
   {{ attach_panel(i) }}

@@ -41,6 +41,7 @@ from __future__ import annotations
 import functools
 import gettext as _gettext
 from collections.abc import Mapping
+from contextlib import contextmanager
 from contextvars import ContextVar, Token
 from pathlib import Path
 
@@ -202,6 +203,21 @@ def reset_language(token: Token) -> None:
     _language.reset(token)
 
 
+@contextmanager
+def english():
+    """Text built in here is English, whatever the page's language.
+
+    For what is written to the data folder (a stop note, why a send was held, a
+    commit message): the files keep one language, and code that matches on a note
+    keeps working. Also a decorator: `@english()` on a function that writes such
+    text. The page translates it again where it is shown (`stored`)."""
+    token = _language.set(DEFAULT)
+    try:
+        yield
+    finally:
+        _language.reset(token)
+
+
 # ------------------------------------------------------------- gettext lookups
 
 
@@ -215,6 +231,24 @@ def ngettext(singular: str, plural: str, count: int) -> str:
     return _catalog(str(LOCALES), current()).ngettext(singular, plural, count)
 
 
+def stored(text) -> str:
+    """A saved English sentence in the page's language, as plain text.
+
+    A sentence with a name or a date filled in is no msgid, and neither is a note
+    the user typed: those are shown as saved."""
+    text = str(text or "")
+    return gettext(text) if text else ""      # gettext("") is the catalog's header
+
+
+def plain(text) -> str:
+    """Undo the HTML escaping of a translated text that is not going into HTML.
+
+    `_("Remove %(name)s?", name=...)` in a template escapes the name. A confirm()
+    dialog shows text, not HTML, so it would print O&#39;Brien. Only for a value
+    that `tojson` escapes next."""
+    return text.unescape() if hasattr(text, "unescape") else str(text)
+
+
 def install_jinja(env) -> None:
     """Give a Jinja2 environment `{% trans %}` and `_()` for the current language.
 
@@ -224,6 +258,8 @@ def install_jinja(env) -> None:
     env.add_extension("jinja2.ext.i18n")
     env.install_gettext_callables(gettext, ngettext, newstyle=True)
     env.globals["js_catalog"] = js_catalog
+    env.filters["stored"] = stored
+    env.filters["plain"] = plain
 
 
 # ------------------------------------------------------------- the scripts' text
