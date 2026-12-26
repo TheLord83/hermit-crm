@@ -2547,7 +2547,8 @@ def create_app(root: Path, config: dict | None = None,
         by_id = {s.item_id: s for s in sigs}
         style = [{"text": p.text, "hits": p.hits, "of": p.of,
                   "key": rows.put(f"learning.pattern:{p.feature}.{p.direction}",
-                                  f"Drafts where you {learning.PATTERN_WORDS[(p.feature, p.direction)]}",
+                                  _("Drafts where you %(pattern)s") % {
+                                      "pattern": learning.PATTERN_WORDS[(p.feature, p.direction)]},
                                   [row_of(by_id[i]) for i in p.item_ids if i in by_id])}
                  for p in learning.patterns(sigs)]
         quality = []

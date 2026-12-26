@@ -147,8 +147,33 @@ def counted(n: int, key: str) -> str:
         word = key
     return f"{n} {word}"
 
-WEIGHT_WORDS = {"edits": "your edits", "replied": "replies", "positive": "positive replies",
-                "deal": "deals", "won": "wins", "other": "skip reasons"}
+
+def _weight_word(key: str) -> str:
+    """What a rung of the phase banner is called, in the page's language."""
+    return {"edits": _("your edits"), "replied": _("replies"),
+            "positive": _("positive replies"), "deal": _("deals"),
+            "won": _("wins"), "other": _("skip reasons")}[key]
+
+
+_WEIGHT_KEYS = ("edits", "replied", "positive", "deal", "won", "other")
+
+
+class _WeightWords(Mapping):
+    """WEIGHT_WORDS that reads in the page's language when it is printed."""
+
+    def __getitem__(self, key: str) -> str:
+        if key not in _WEIGHT_KEYS:
+            raise KeyError(key)
+        return _weight_word(key)
+
+    def __iter__(self):
+        return iter(_WEIGHT_KEYS)
+
+    def __len__(self) -> int:
+        return len(_WEIGHT_KEYS)
+
+
+WEIGHT_WORDS = _WeightWords()
 
 # Honesty and opt-out rules are never removed or weakened by learning.
 _PROTECTED = re.compile(r"opt[- ]?out|unsubscri|abmeld|afmeld|désinscri|desinscri|honest|"
@@ -775,18 +800,53 @@ class Pattern:
 
     @property
     def text(self) -> str:
-        return f"{PATTERN_WORDS[(self.feature, self.direction)]} in {self.hits} of {self.of}"
+        return _("%(pattern)s in %(hits)s of %(of)s") % {
+            "pattern": PATTERN_WORDS[(self.feature, self.direction)],
+            "hits": self.hits, "of": self.of}
 
 
-PATTERN_WORDS = {
-    ("words", "shorter"): "shortened the text", ("words", "longer"): "lengthened the text",
-    ("sentences", "fewer"): "removed sentences", ("sentences", "more"): "added sentences",
-    ("opening", "replaced"): "replaced the opening line",
-    ("questions", "fewer"): "removed a question", ("questions", "more"): "added a question",
-    ("gaps", "filled"): "filled gaps", ("subject", "rewritten"): "rewrote the subject",
-    ("finding", "removed"): "removed a finding", ("signoff", "changed"): "changed the sign-off",
-    ("greeting", "changed"): "changed the greeting",
-}
+def _pattern_word(key: tuple[str, str]) -> str:
+    """A style pattern in words ("shortened the text"), in the page's language."""
+    return {
+        ("words", "shorter"): _("shortened the text"),
+        ("words", "longer"): _("lengthened the text"),
+        ("sentences", "fewer"): _("removed sentences"),
+        ("sentences", "more"): _("added sentences"),
+        ("opening", "replaced"): _("replaced the opening line"),
+        ("questions", "fewer"): _("removed a question"),
+        ("questions", "more"): _("added a question"),
+        ("gaps", "filled"): _("filled gaps"),
+        ("subject", "rewritten"): _("rewrote the subject"),
+        ("finding", "removed"): _("removed a finding"),
+        ("signoff", "changed"): _("changed the sign-off"),
+        ("greeting", "changed"): _("changed the greeting"),
+    }[key]
+
+
+_PATTERN_KEYS = (
+    ("words", "shorter"), ("words", "longer"), ("sentences", "fewer"),
+    ("sentences", "more"), ("opening", "replaced"), ("questions", "fewer"),
+    ("questions", "more"), ("gaps", "filled"), ("subject", "rewritten"),
+    ("finding", "removed"), ("signoff", "changed"), ("greeting", "changed"),
+)
+
+
+class _PatternWords(Mapping):
+    """PATTERN_WORDS that reads in the page's language when it is printed."""
+
+    def __getitem__(self, key: tuple[str, str]) -> str:
+        if key not in _PATTERN_KEYS:
+            raise KeyError(key)
+        return _pattern_word(key)
+
+    def __iter__(self):
+        return iter(_PATTERN_KEYS)
+
+    def __len__(self) -> int:
+        return len(_PATTERN_KEYS)
+
+
+PATTERN_WORDS = _PatternWords()
 
 
 def _directions(f: EditFeatures) -> list[tuple[str, str]]:

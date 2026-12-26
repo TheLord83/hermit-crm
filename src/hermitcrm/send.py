@@ -50,6 +50,7 @@ import socket
 import ssl
 import subprocess
 import time
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
 from email import message_from_bytes
@@ -91,27 +92,65 @@ STATE_LOCK_FILE = "hermitcrm-send-state.lock"
 
 # What each common provider needs. Only Gmail and Google Workspace are tested;
 # Microsoft has switched off password sign-in, as on the BCC page.
-PROVIDERS = {
+
+
+def _provider_note(key: str) -> str:
+    """How to get the app password for one provider, in the page's language."""
+    return {
+        "gmail": _('Needs 2-Step Verification, then an app password named "Hermit CRM". '
+                   "A Workspace admin can switch app passwords off, and changing the "
+                   "account password revokes them."),
+        "icloud": _("An app-specific password. Not tested end to end."),
+        "fastmail": _("An app password with SMTP and IMAP access. Not tested end to "
+                      "end."),
+        "outlook": _("Microsoft has switched off password sign-in for most accounts, so "
+                     "this usually fails. Use a Gmail or Fastmail mailbox for sending."),
+    }[key]
+
+
+def _provider_label(key: str) -> str:
+    """The provider's name in the picker, in the page's language."""
+    return {
+        "gmail": _("Gmail / Google Workspace"),
+        "icloud": _("iCloud Mail (untested)"),
+        "fastmail": _("Fastmail (untested)"),
+        "outlook": _("Outlook.com / Microsoft 365"),
+    }[key]
+
+
+_PROVIDERS = {
     "gmail": {"label": "Gmail / Google Workspace", "smtp_host": "smtp.gmail.com",
               "smtp_port": 587, "imap_host": "imap.gmail.com", "tested": True, "works": True,
-              "password_url": "https://myaccount.google.com/apppasswords",
-              "note": "Needs 2-Step Verification, then an app password named \"Hermit CRM\". "
-                      "A Workspace admin can switch app passwords off, and changing the "
-                      "account password revokes them."},
+              "password_url": "https://myaccount.google.com/apppasswords"},
     "icloud": {"label": "iCloud Mail (untested)", "smtp_host": "smtp.mail.me.com",
                "smtp_port": 587, "imap_host": "imap.mail.me.com", "tested": False,
-               "works": True, "password_url": "https://account.apple.com",
-               "note": "An app-specific password. Not tested end to end."},
+               "works": True, "password_url": "https://account.apple.com"},
     "fastmail": {"label": "Fastmail (untested)", "smtp_host": "smtp.fastmail.com",
                  "smtp_port": 587, "imap_host": "imap.fastmail.com", "tested": False,
-                 "works": True, "password_url": "",
-                 "note": "An app password with SMTP and IMAP access. Not tested end to end."},
+                 "works": True, "password_url": ""},
     "outlook": {"label": "Outlook.com / Microsoft 365", "smtp_host": "smtp.office365.com",
                 "smtp_port": 587, "imap_host": "outlook.office365.com", "tested": False,
-                "works": False, "password_url": "",
-                "note": "Microsoft has switched off password sign-in for most accounts, so "
-                        "this usually fails. Use a Gmail or Fastmail mailbox for sending."},
+                "works": False, "password_url": ""},
 }
+
+
+class _Providers(Mapping):
+    """PROVIDERS that reads in the page's language when it is printed."""
+
+    def __getitem__(self, key: str) -> dict:
+        provider = dict(_PROVIDERS[key])
+        provider["label"] = _provider_label(key)
+        provider["note"] = _provider_note(key)
+        return provider
+
+    def __iter__(self):
+        return iter(_PROVIDERS)
+
+    def __len__(self) -> int:
+        return len(_PROVIDERS)
+
+
+PROVIDERS = _Providers()
 
 
 # ----------------------------------------------------------------- settings

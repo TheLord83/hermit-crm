@@ -40,6 +40,7 @@ from __future__ import annotations
 
 import functools
 import gettext as _gettext
+from collections.abc import Mapping
 from contextvars import ContextVar, Token
 from pathlib import Path
 
@@ -51,13 +52,33 @@ DOMAIN = "messages"
 
 # A language's name in that language, for the settings picker. A catalog for a
 # code that is not listed here shows its code instead of a name.
-NAMES = {
-    "de": "Deutsch",
-    "en": "English",
-    "es": "Español",
-    "fr": "Français",
-    "nl": "Nederlands",
-}
+def _name(code: str) -> str:
+    """A language's name as the picker prints it, in the page's language."""
+    return {"de": gettext("Deutsch"), "en": gettext("English"),
+            "es": gettext("Español"), "fr": gettext("Français"),
+            "nl": gettext("Nederlands")}[code]
+
+
+_CODES = ("de", "en", "es", "fr", "nl")
+
+
+class _Names(Mapping):
+    """NAMES that reads in the page's language when it is printed."""
+
+    def __getitem__(self, code: str) -> str:
+        if code not in _CODES:
+            raise KeyError(code)
+        return _name(code)
+
+    def __iter__(self):
+        return iter(_CODES)
+
+    def __len__(self) -> int:
+        return len(_CODES)
+
+
+NAMES = _Names()
+
 
 _language: ContextVar[str] = ContextVar("hermitcrm_language", default=DEFAULT)
 
@@ -102,7 +123,7 @@ def name(code: str) -> str:
 
 def choices() -> list[tuple[str, str]]:
     """(value, label) rows for the settings picker: automatic, then each language."""
-    rows = [("auto", "Automatic (your browser)")]
+    rows = [("auto", gettext("Automatic (your browser)"))]
     rows += [(code, name(code)) for code in available()]
     return rows
 
