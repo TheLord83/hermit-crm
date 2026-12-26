@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: hermitcrm VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 17:22+0100\n"
+"POT-Creation-Date: 2026-12-26 18:11+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Hermit CRM contributors\n"
 "Language: de\n"
@@ -5554,15 +5554,15 @@ msgstr ""
 msgid "unknown help topic %(topic)s"
 msgstr "unbekanntes Hilfethema %(topic)s"
 
-#: src/hermitcrm/web.py:6679
+#: src/hermitcrm/web.py:6680
 msgid "Write a line or two first; an empty report cannot be acted on."
 msgstr "Schreib zuerst ein bis zwei Zeilen; mit einem leeren Bericht lässt sich nichts anfangen."
 
-#: src/hermitcrm/web.py:6725
+#: src/hermitcrm/web.py:6726
 msgid "Not done"
 msgstr "Nicht ausgeführt"
 
-#: src/hermitcrm/web.py:6760
+#: src/hermitcrm/web.py:6761
 msgid "There is no newer version to install."
 msgstr "Es gibt keine neuere Version zum Installieren."
 
@@ -8527,6 +8527,10 @@ msgstr "Hilfe: %(name)s"
 #: src/hermitcrm/templates/help.html:10
 msgid "In a terminal:"
 msgstr "Im Terminal:"
+
+#: src/hermitcrm/templates/help.html:14
+msgid "This page is not translated yet, so it is shown in English."
+msgstr "Diese Seite ist noch nicht übersetzt und erscheint daher auf Englisch."
 
 #: src/hermitcrm/templates/history.html:5 src/hermitcrm/templates/history.html:8
 #, python-format

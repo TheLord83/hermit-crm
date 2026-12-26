@@ -11,6 +11,7 @@
   </div>
   <article class="helpdoc">
 {% block helpdoc_top %}{% endblock %}
+{% if help_untranslated %}<p class="small helpdoc-untranslated">{{ _('This page is not translated yet, so it is shown in English.') }}</p>{% endif %}
 {{ body | safe }}
   </article>
 </div>

@@ -6609,6 +6609,7 @@ def create_app(root: Path, config: dict | None = None,
             "title": helpdocs.title_of(text) or topic,
             "body": helpdocs.render(text),
             "topics": helpdocs.titles(),
+            "help_untranslated": not helpdocs.translated(topic),
         }
         # Feedback is the one topic that is also a form, so it renders a template that
         # extends help.html: same sidebar, same prose, a form above it.
