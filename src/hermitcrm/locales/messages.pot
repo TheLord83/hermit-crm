@@ -1,0 +1,299 @@
+# Translations template for hermitcrm.
+# Copyright (C) 2026 Hermit CRM contributors
+# This file is distributed under the same license as the hermitcrm project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: hermitcrm VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-26 12:36+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: src/hermitcrm/templates/base.html:55
+msgid "Main"
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:57
+msgid "Home"
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:57
+msgid "To file"
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:58
+msgid "Pipeline"
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:59
+msgid "Calendar"
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:60
+msgid "Tasks"
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:62
+msgid "Companies"
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:63
+msgid "Contacts"
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:64
+msgid "Messages"
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:65 src/hermitcrm/templates/base.html:153
+msgid "Outreach"
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:66
+msgid "Sequences"
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:67
+msgid "Learning"
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:68
+msgid "Extension"
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:69
+msgid "Reports"
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:70
+msgid "Yours"
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:71
+msgid "Make it yours"
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:74
+msgid "Settings"
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:75 src/hermitcrm/templates/base.html:163
+msgid "Help"
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:78
+msgid "Collapse the menu ([)"
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:78
+msgid "Collapse menu"
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:79
+msgid "Re-read the data folder"
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:79
+msgid "Reload"
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:80
+msgid "Hermit CRM is free; a tip on Ko-fi supports its development"
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:80
+msgid "Support Hermit"
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:82
+msgid "Restart needed."
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:82
+#, python-format
+msgid "v%(version)s is installed; this server still runs v%(running)s."
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:83
+#, python-format
+msgid ""
+"v%(version)s is installed; this server still runs v%(running)s. Restart "
+"it."
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:84
+#, python-format
+msgid "v%(version)s is available."
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:84 src/hermitcrm/templates/base.html:85
+msgid "What's new"
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:85
+msgid "A newer Hermit CRM has been published"
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:85
+#, python-format
+msgid "v%(version)s available:"
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:93
+msgid "Search companies, tags, contacts"
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:93
+msgid "Search"
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:99 src/hermitcrm/templates/base.html:125
+msgid "Ask"
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:99
+msgid "Adjust"
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:101
+msgid "Ask or adjust"
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:102
+msgid "Ask about this page"
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:103
+#, python-format
+msgid "Adjust %(what)s"
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:103
+msgid "this page"
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:108
+msgid ""
+"Ask about this page (Hermit searches the whole CRM if the page is not "
+"enough)"
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:109
+msgid "Which of these companies should I follow up this week?"
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:113
+msgid "Saved and recent questions"
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:115
+msgid "Skips this page and searches the whole CRM."
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:115
+msgid "Use this page"
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:118
+msgid "whole CRM"
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:120
+#, python-format
+msgid "All %(count)s saved"
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:125
+msgid "Asking…"
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:126
+msgid "Keep this question to ask again with one click"
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:126
+msgid "Save"
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:127
+msgid "Takes up to a few minutes; the page waits for the answer."
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:132
+#, python-format
+msgid ""
+"Describe a change. Your own agent%(label)s builds it in your data folder;"
+" every change is one commit you can undo."
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:134
+msgid "Put this in the box, then change the marked parts"
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:137
+msgid "Your request (edit freely)"
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:146
+msgid "Sample data:"
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:146
+msgid "is made up, to show what a worked account looks like."
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:146
+msgid "Remove it"
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:146
+msgid "when you are done looking."
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:148
+msgid "A file your agent writes has a problem."
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:148
+msgid "Where Hermit cannot use a file it keeps what it read before."
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:148
+msgid "Paste these lines to your agent, or run"
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:152
+#, python-format
+msgid "Mailbox %(box)s is paused."
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:152
+msgid "Email sending is paused."
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:153
+msgid "Settings > Sending"
+msgstr ""
+
+#: src/hermitcrm/templates/base.html:156
+#, python-format
+msgid "%(count)s company is in a stage that is not in Settings:"
+msgid_plural "%(count)s companies are in a stage that is not in Settings:"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/hermitcrm/templates/base.html:158
+#, python-format
+msgid ""
+"They stay as they are, off the board. Add the stage back in <a "
+"href=\"%(url)s\">Settings</a>, or move them to one that exists."
+msgstr ""
+

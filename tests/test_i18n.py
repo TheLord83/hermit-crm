@@ -103,7 +103,8 @@ def demo(tmp_path: Path, language: str = "auto"):
 # --------------------------------------------------------------- which language
 
 
-def test_english_without_any_header_or_catalog():
+def test_english_without_any_header_or_catalog(tmp_path, monkeypatch):
+    monkeypatch.setattr(i18n, "LOCALES", tmp_path / "no-catalogs")
     assert i18n.from_header(None) == "en"
     assert i18n.from_header("") == "en"
     assert i18n.available() == ["en"]
@@ -247,7 +248,8 @@ def test_saving_the_language_writes_the_config(german, tmp_path):
     assert load_config(folder)["language"] == "auto"
 
 
-def test_a_language_without_a_catalog_is_refused(tmp_path):
+def test_a_language_without_a_catalog_is_refused(tmp_path, monkeypatch):
+    monkeypatch.setattr(i18n, "LOCALES", tmp_path / "no-catalogs")
     folder, app, client = demo(tmp_path)
     refused = client.post("/settings/language", data={"csrf_token": app.state.csrf_token,
                                                       "language": "de"})
