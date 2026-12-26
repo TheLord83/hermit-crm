@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: hermitcrm VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 16:37+0100\n"
+"POT-Creation-Date: 2026-12-26 17:22+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -594,7 +594,8 @@ msgstr ""
 msgid "It tries again after the next daily sync. Settings has the details."
 msgstr ""
 
-#: src/hermitcrm/autopilot.py:814 src/hermitcrm/templates/base.html:74
+#: src/hermitcrm/autopilot.py:814 src/hermitcrm/i18n.py:341
+#: src/hermitcrm/templates/base.html:76
 #: src/hermitcrm/templates/mailboxes.html:5
 #: src/hermitcrm/templates/settings.html:3
 #: src/hermitcrm/templates/settings.html:26
@@ -743,17 +744,629 @@ msgstr ""
 msgid "Automatic (your browser)"
 msgstr ""
 
+#: src/hermitcrm/i18n.py:241
+msgid " Enter: all results · Esc closes · "
+msgstr ""
+
+#: src/hermitcrm/i18n.py:242
+msgid " MB and was not added."
+msgstr ""
+
+#: src/hermitcrm/i18n.py:243
+msgid " Waited "
+msgstr ""
+
+#: src/hermitcrm/i18n.py:244
+msgid " actions."
+msgstr ""
+
+#: src/hermitcrm/i18n.py:245
+msgid " are"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:246
+msgid " commands."
+msgstr ""
+
+#: src/hermitcrm/i18n.py:247
+msgid " for "
+msgstr ""
+
+#: src/hermitcrm/i18n.py:248
+msgid " is"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:249
+msgid " message"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:250
+msgid " messages"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:251
+msgid " of "
+msgstr ""
+
+#: src/hermitcrm/i18n.py:252
+msgid " over "
+msgstr ""
+
+#: src/hermitcrm/i18n.py:253
+msgid " result"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:254
+msgid " results"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:255
+msgid " s."
+msgstr ""
+
+#: src/hermitcrm/i18n.py:256
+msgid " the menu ([)"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:257
+msgid " then "
+msgstr ""
+
+#: src/hermitcrm/i18n.py:258
+msgid "(type a request first)"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:259
+msgid ""
+"A batch of researched, checked first messages, drafted for you to review."
+" Nothing is sent that you did not approve."
+msgstr ""
+
+#: src/hermitcrm/i18n.py:260 src/hermitcrm/templates/mailboxes.html:16
+#: src/hermitcrm/templates/sequences.html:88
+#: src/hermitcrm/templates/sequences.html:97
+msgid "Actions"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:261
+msgid ""
+"Activity, funnel and outcomes over a period you choose, each set against "
+"the period before."
+msgstr ""
+
+#: src/hermitcrm/i18n.py:262
+msgid "All results for “"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:263
+msgid "Ask · Adjust"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:264
+msgid ""
+"Ask: a question in plain words, about this page or the whole CRM. Adjust:"
+" a change to Hermit itself, built by your own AI agent."
+msgstr ""
+
+#: src/hermitcrm/i18n.py:265 src/hermitcrm/templates/autopilot_proposal.html:18
+#: src/hermitcrm/templates/import_preview.html:11
+#: src/hermitcrm/templates/job.html:32
+msgid "Back"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:266 src/hermitcrm/templates/base.html:61
+#: src/hermitcrm/templates/calendar.html:2
+#: src/hermitcrm/templates/calendar.html:4
+#: src/hermitcrm/templates/settings.html:386 src/hermitcrm/today.py:355
+msgid "Calendar"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:267 src/hermitcrm/templates/contact.html:83
+msgid "Close"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:268
+msgid "Close search"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:269
+msgid "Collapse"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:270 src/hermitcrm/templates/base.html:80
+msgid "Collapse menu"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:271
+msgid "Collapse or expand the menu"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:272
+msgid "Command copied."
+msgstr ""
+
+#: src/hermitcrm/i18n.py:273 src/hermitcrm/templates/base.html:64
+#: src/hermitcrm/templates/companies.html:6
+msgid "Companies"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:274 src/hermitcrm/templates/base.html:65
+#: src/hermitcrm/templates/contacts.html:6
+msgid "Contacts"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:275
+msgid "Could not copy: select the text under What your agent receives."
+msgstr ""
+
+#: src/hermitcrm/i18n.py:276
+msgid "Could not reach Hermit CRM."
+msgstr ""
+
+#: src/hermitcrm/i18n.py:277
+msgid "Could not save."
+msgstr ""
+
+#: src/hermitcrm/i18n.py:278 src/hermitcrm/templates/assist_chips.html:28
+msgid "Dismiss"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:279 src/hermitcrm/templates/job.html:19
+#: src/hermitcrm/templates/macros.html:523
+#: src/hermitcrm/templates/macros.html:537 src/hermitcrm/today.py:309
+#: src/hermitcrm/today.py:314 src/hermitcrm/web.py:6435
+msgid "Done"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:280
+msgid "Drop to keep the files in a new note"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:281
+msgid ""
+"Every account as a table. Each column has a filter: !text means “does not"
+" contain”; the ? next to Filter lists the rest."
+msgstr ""
+
+#: src/hermitcrm/i18n.py:282
+msgid "Every open deal as a card, in the column of the stage it has reached."
+msgstr ""
+
+#: src/hermitcrm/i18n.py:283
+msgid "Every person, with the company they belong to."
+msgstr ""
+
+#: src/hermitcrm/i18n.py:284
+msgid ""
+"Every task in one list, with date buttons and a filter per column. A "
+"company's next step is its task due first."
+msgstr ""
+
+#: src/hermitcrm/i18n.py:285
+msgid "Expand"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:286
+msgid "Expand menu"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:287 src/hermitcrm/templates/base.html:70
+#: src/hermitcrm/templates/extension.html:2
+msgid "Extension"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:288 src/hermitcrm/templates/job.html:21
+msgid "Failed"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:289
+msgid "Go to Companies"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:290
+msgid "Go to Home"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:291
+msgid "Go to Outreach"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:292
+msgid "Go to Pipeline"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:293
+msgid "Go to Tasks"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:294
+msgid "Go to or start"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:295
+msgid ""
+"Hermit CRM did not come back. Its log (the serve log, or the terminal it "
+"runs in) says why; then start it again."
+msgstr ""
+
+#: src/hermitcrm/i18n.py:296
+msgid "Hermit CRM restarted"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:297
+msgid "Hermit could not be reached. Is it still running?"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:298
+msgid "Hermit could not show this conversation: "
+msgstr ""
+
+#: src/hermitcrm/i18n.py:299
+msgid ""
+"Hermit did not receive the conversation. Go back to the LinkedIn tab with"
+" the conversation open and click the “Hermit: conversation” bookmark "
+"again. This page only works when that bookmark opens it. If you have not "
+"taken the bookmark yet, or it stopped working, take it again from the "
+"Extension page."
+msgstr ""
+
+#: src/hermitcrm/i18n.py:300 src/hermitcrm/layout.py:123
+#: src/hermitcrm/templates/base.html:59 src/hermitcrm/templates/home.html:7
+msgid "Home"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:301
+msgid ""
+"Ideas to start from, what you have built, and every change with an Undo "
+"button."
+msgstr ""
+
+#: src/hermitcrm/i18n.py:302
+msgid "Import "
+msgstr ""
+
+#: src/hermitcrm/i18n.py:303
+msgid "Importing…"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:304 src/hermitcrm/templates/job.html:24
+msgid "Interrupted"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:305 src/hermitcrm/templates/ask.html:77
+#: src/hermitcrm/templates/base.html:128
+msgid "Keep this question to ask again with one click"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:306
+msgid "Keyboard"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:307
+msgid "Keyboard keys: "
+msgstr ""
+
+#: src/hermitcrm/i18n.py:308
+msgid "Keys"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:309 src/hermitcrm/templates/base.html:69
+#: src/hermitcrm/templates/learning.html:6
+#: src/hermitcrm/templates/learning.html:10
+#: src/hermitcrm/templates/outreach.html:17
+#: src/hermitcrm/templates/outreach.html:397
+#: src/hermitcrm/templates/report_sections.html:139
+#: src/hermitcrm/templates/report_sections.html:153
+msgid "Learning"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:310
+msgid "Mail and calendar capture, fields of your own, and the AI."
+msgstr ""
+
+#: src/hermitcrm/i18n.py:311 src/hermitcrm/templates/activity.html:7
+#: src/hermitcrm/templates/base.html:73 src/hermitcrm/templates/yours.html:3
+#: src/hermitcrm/welcome.py:148
+msgid "Make it yours"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:312 src/hermitcrm/templates/base.html:66
+#: src/hermitcrm/templates/messages.html:3
+#: src/hermitcrm/templates/reports.html:36
+msgid "Messages"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:313
+msgid "Names, tags and people, from any page."
+msgstr ""
+
+#: src/hermitcrm/i18n.py:314 src/hermitcrm/templates/companies.html:9
+#: src/hermitcrm/templates/company_new.html:3
+#: src/hermitcrm/templates/company_new.html:5
+msgid "New company"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:315 src/hermitcrm/templates/sequences.html:88
+#: src/hermitcrm/templates/sequences.html:95
+msgid "Next"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:316
+msgid "Nothing found for "
+msgstr ""
+
+#: src/hermitcrm/i18n.py:317
+msgid "Nothing was imported: "
+msgstr ""
+
+#: src/hermitcrm/i18n.py:318 src/hermitcrm/templates/base.html:67
+#: src/hermitcrm/templates/base.html:155
+#: src/hermitcrm/templates/outreach.html:4
+#: src/hermitcrm/templates/outreach.html:7
+msgid "Outreach"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:319
+msgid "Pick from a calendar"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:320 src/hermitcrm/learning.py:118
+#: src/hermitcrm/templates/base.html:60 src/hermitcrm/templates/board.html:3
+#: src/hermitcrm/templates/board.html:6
+msgid "Pipeline"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:321
+msgid "Press Enter for the full results page."
+msgstr ""
+
+#: src/hermitcrm/i18n.py:322
+msgid "Prompt copied."
+msgstr ""
+
+#: src/hermitcrm/i18n.py:323
+msgid "Reading the conversation…"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:324
+msgid "Ready"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:325
+msgid "Recent"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:326
+msgid "Refresh"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:327 src/hermitcrm/templates/base.html:81
+msgid "Reload"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:328
+msgid ""
+"Reload this page to use it. What you have open was drawn by the old "
+"version."
+msgstr ""
+
+#: src/hermitcrm/i18n.py:329
+msgid "Remove "
+msgstr ""
+
+#: src/hermitcrm/i18n.py:330 src/hermitcrm/templates/base.html:71
+#: src/hermitcrm/templates/reports.html:2
+#: src/hermitcrm/templates/reports.html:7
+msgid "Reports"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:331
+msgid "Restarting Hermit CRM..."
+msgstr ""
+
+#: src/hermitcrm/i18n.py:332
+msgid "Results"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:333 src/hermitcrm/templates/ask.html:77
+#: src/hermitcrm/templates/base.html:128
+#: src/hermitcrm/templates/macros.html:563
+#: src/hermitcrm/templates/mailboxes.html:89
+#: src/hermitcrm/templates/sequence_card.html:60
+#: src/hermitcrm/templates/sequence_edit.html:127
+#: src/hermitcrm/templates/settings.html:60
+#: src/hermitcrm/templates/settings.html:105
+#: src/hermitcrm/templates/settings.html:117
+#: src/hermitcrm/templates/settings.html:139
+#: src/hermitcrm/templates/settings.html:157
+#: src/hermitcrm/templates/settings.html:172
+#: src/hermitcrm/templates/settings.html:183
+#: src/hermitcrm/templates/settings.html:194
+#: src/hermitcrm/templates/settings.html:205
+#: src/hermitcrm/templates/settings.html:298
+#: src/hermitcrm/templates/settings.html:380
+#: src/hermitcrm/templates/settings.html:455
+#: src/hermitcrm/templates/settings.html:538
+#: src/hermitcrm/templates/settings.html:553
+#: src/hermitcrm/templates/settings.html:675
+#: src/hermitcrm/templates/settings.html:700
+#: src/hermitcrm/templates/settings.html:715
+msgid "Save"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:334 src/hermitcrm/templates/ask.html:54
+#: src/hermitcrm/templates/feedback.html:5 src/hermitcrm/web.py:3190
+#: src/hermitcrm/web.py:3720 src/hermitcrm/web.py:4330
+msgid "Saved"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:335
+msgid "Saved ✓"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:336 src/hermitcrm/templates/base.html:95
+#: src/hermitcrm/templates/messages.html:11
+#: src/hermitcrm/templates/search.html:2 src/hermitcrm/templates/search.html:10
+#: src/hermitcrm/templates/search.html:14
+msgid "Search"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:337
+msgid "Search and commands"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:338
+msgid "Search and commands, from anywhere"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:339
+msgid "Search did not answer. Press Enter for the full results page."
+msgstr ""
+
+#: src/hermitcrm/i18n.py:340
+msgid "Search, or type what you want to do"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:342
+msgid "Show the page as it is now; what you typed here is not kept"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:343
+msgid "Something went wrong."
+msgstr ""
+
+#: src/hermitcrm/i18n.py:344
+msgid "Starting..."
+msgstr ""
+
+#: src/hermitcrm/i18n.py:345 src/hermitcrm/templates/base.html:62
+#: src/hermitcrm/templates/capture.html:108
+#: src/hermitcrm/templates/tasks.html:3
+msgid "Tasks"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:346
+msgid ""
+"The bookmarklet: save the page you are on as a company, or a LinkedIn "
+"profile as a contact."
+msgstr ""
+
+#: src/hermitcrm/i18n.py:347
+msgid "The file could not be attached."
+msgstr ""
+
+#: src/hermitcrm/i18n.py:348
+msgid "The files could not be kept."
+msgstr ""
+
+#: src/hermitcrm/i18n.py:349
+msgid "The upgrade did not finish"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:350
+msgid "This can take a minute. Keep this page open."
+msgstr ""
+
+#: src/hermitcrm/i18n.py:351
+msgid "This conversation is too big for Hermit to take in at once."
+msgstr ""
+
+#: src/hermitcrm/i18n.py:352
+msgid "This list of keys"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:353
+msgid "This page changed underneath you."
+msgstr ""
+
+#: src/hermitcrm/i18n.py:354
+msgid ""
+"This walkthrough, until every step is ticked or you turn it off. Then: "
+"what needs doing this week, the replies you owe, and last month's "
+"numbers."
+msgstr ""
+
+#: src/hermitcrm/i18n.py:355
+msgid "Type a request first."
+msgstr ""
+
+#: src/hermitcrm/i18n.py:356
+msgid "Type to search. "
+msgstr ""
+
+#: src/hermitcrm/i18n.py:357
+msgid "Upgraded to v"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:358
+msgid "Upgrading Hermit CRM"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:359 src/hermitcrm/templates/ask.html:19
+#: src/hermitcrm/templates/job.html:14
+msgid "Waiting to start"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:360
+msgid "What you sent, and whether it was answered."
+msgstr ""
+
+#: src/hermitcrm/i18n.py:361
+msgid ""
+"What your edits and the answers to your messages teach the outreach bot, "
+"as lessons you accept one by one."
+msgstr ""
+
+#: src/hermitcrm/i18n.py:362 src/hermitcrm/templates/ask.html:19
+#: src/hermitcrm/templates/job.html:14
+msgid "Working"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:363
+msgid "Working..."
+msgstr ""
+
+#: src/hermitcrm/i18n.py:364
+msgid ""
+"Your tasks on their due date, this week's meetings and the accounts going"
+" quiet."
+msgstr ""
+
+#: src/hermitcrm/i18n.py:365
+msgid "copied"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:366
+msgid "copy failed"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:367
+msgid "remove"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:368
+msgid "the full page"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:369 src/hermitcrm/templates/ask.html:95
+#: src/hermitcrm/templates/base.html:120
+msgid "whole CRM"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:370
+msgid "”"
+msgstr ""
+
+#: src/hermitcrm/i18n.py:371
+msgid "↑ ↓ choose · Enter opens · "
+msgstr ""
+
 #: src/hermitcrm/layout.py:122
 msgid "company page"
 msgstr ""
 
 #: src/hermitcrm/layout.py:122
 msgid "contact page"
-msgstr ""
-
-#: src/hermitcrm/layout.py:123 src/hermitcrm/templates/base.html:57
-#: src/hermitcrm/templates/home.html:7
-msgid "Home"
 msgstr ""
 
 #: src/hermitcrm/layout.py:123
@@ -828,11 +1441,6 @@ msgstr ""
 
 #: src/hermitcrm/learning.py:117
 msgid "Response"
-msgstr ""
-
-#: src/hermitcrm/learning.py:118 src/hermitcrm/templates/base.html:58
-#: src/hermitcrm/templates/board.html:3 src/hermitcrm/templates/board.html:6
-msgid "Pipeline"
 msgstr ""
 
 #: src/hermitcrm/learning.py:118
@@ -3227,12 +3835,6 @@ msgstr ""
 msgid "Open the message"
 msgstr ""
 
-#: src/hermitcrm/templates/job.html:19 src/hermitcrm/templates/macros.html:523
-#: src/hermitcrm/templates/macros.html:537 src/hermitcrm/today.py:309
-#: src/hermitcrm/today.py:314 src/hermitcrm/web.py:6435
-msgid "Done"
-msgstr ""
-
 #: src/hermitcrm/today.py:320
 #, python-format
 msgid "%(days)s day overdue (due %(date)s)"
@@ -3251,12 +3853,6 @@ msgstr ""
 #: src/hermitcrm/today.py:349
 #, python-format
 msgid ", also with %(others)s"
-msgstr ""
-
-#: src/hermitcrm/templates/base.html:59 src/hermitcrm/templates/calendar.html:2
-#: src/hermitcrm/templates/calendar.html:4
-#: src/hermitcrm/templates/settings.html:386 src/hermitcrm/today.py:355
-msgid "Calendar"
 msgstr ""
 
 #: src/hermitcrm/today.py:370
@@ -3876,12 +4472,6 @@ msgstr ""
 
 #: src/hermitcrm/web.py:3082
 msgid "Company created"
-msgstr ""
-
-#: src/hermitcrm/templates/ask.html:54 src/hermitcrm/templates/feedback.html:5
-#: src/hermitcrm/web.py:3190 src/hermitcrm/web.py:3720
-#: src/hermitcrm/web.py:4330
-msgid "Saved"
 msgstr ""
 
 #: src/hermitcrm/web.py:3203 src/hermitcrm/web.py:3281
@@ -5167,11 +5757,6 @@ msgstr ""
 msgid "Try a filter"
 msgstr ""
 
-#: src/hermitcrm/templates/activity.html:7 src/hermitcrm/templates/base.html:71
-#: src/hermitcrm/templates/yours.html:3 src/hermitcrm/welcome.py:148
-msgid "Make it yours"
-msgstr ""
-
 #: src/hermitcrm/welcome.py:149
 msgid ""
 "Change one thing about Hermit CRM with your own AI agent: try the look "
@@ -5707,14 +6292,6 @@ msgid ""
 "AI</a>."
 msgstr ""
 
-#: src/hermitcrm/templates/ask.html:19 src/hermitcrm/templates/job.html:14
-msgid "Waiting to start"
-msgstr ""
-
-#: src/hermitcrm/templates/ask.html:19 src/hermitcrm/templates/job.html:14
-msgid "Working"
-msgstr ""
-
 #: src/hermitcrm/templates/ask.html:21
 msgid ""
 "This can take a minute. You can go to another page: the badge at the top "
@@ -5767,7 +6344,7 @@ msgstr ""
 msgid "Question"
 msgstr ""
 
-#: src/hermitcrm/templates/ask.html:74 src/hermitcrm/templates/base.html:113
+#: src/hermitcrm/templates/ask.html:74 src/hermitcrm/templates/base.html:115
 msgid "Saved and recent questions"
 msgstr ""
 
@@ -5779,38 +6356,9 @@ msgstr ""
 msgid "Asking&hellip;"
 msgstr ""
 
-#: src/hermitcrm/templates/ask.html:76 src/hermitcrm/templates/base.html:99
-#: src/hermitcrm/templates/base.html:125
+#: src/hermitcrm/templates/ask.html:76 src/hermitcrm/templates/base.html:101
+#: src/hermitcrm/templates/base.html:127
 msgid "Ask"
-msgstr ""
-
-#: src/hermitcrm/templates/ask.html:77 src/hermitcrm/templates/base.html:126
-msgid "Keep this question to ask again with one click"
-msgstr ""
-
-#: src/hermitcrm/templates/ask.html:77 src/hermitcrm/templates/base.html:126
-#: src/hermitcrm/templates/macros.html:563
-#: src/hermitcrm/templates/mailboxes.html:89
-#: src/hermitcrm/templates/sequence_card.html:60
-#: src/hermitcrm/templates/sequence_edit.html:127
-#: src/hermitcrm/templates/settings.html:60
-#: src/hermitcrm/templates/settings.html:105
-#: src/hermitcrm/templates/settings.html:117
-#: src/hermitcrm/templates/settings.html:139
-#: src/hermitcrm/templates/settings.html:157
-#: src/hermitcrm/templates/settings.html:172
-#: src/hermitcrm/templates/settings.html:183
-#: src/hermitcrm/templates/settings.html:194
-#: src/hermitcrm/templates/settings.html:205
-#: src/hermitcrm/templates/settings.html:298
-#: src/hermitcrm/templates/settings.html:380
-#: src/hermitcrm/templates/settings.html:455
-#: src/hermitcrm/templates/settings.html:538
-#: src/hermitcrm/templates/settings.html:553
-#: src/hermitcrm/templates/settings.html:675
-#: src/hermitcrm/templates/settings.html:700
-#: src/hermitcrm/templates/settings.html:715
-msgid "Save"
 msgstr ""
 
 #: src/hermitcrm/templates/ask.html:80
@@ -5831,10 +6379,6 @@ msgid ""
 "None yet. Type a question above and press <strong>Save</strong>, or press"
 " <strong>Save this question</strong> under an answer. They are kept in "
 "<code>ask-questions.toml</code> and offered as you type, on every page."
-msgstr ""
-
-#: src/hermitcrm/templates/ask.html:95 src/hermitcrm/templates/base.html:118
-msgid "whole CRM"
 msgstr ""
 
 #: src/hermitcrm/templates/ask.html:96
@@ -5876,10 +6420,6 @@ msgstr ""
 msgid "Accept"
 msgstr ""
 
-#: src/hermitcrm/templates/assist_chips.html:28
-msgid "Dismiss"
-msgstr ""
-
 #: src/hermitcrm/templates/assist_chips.html:34
 msgid "Nothing here is saved until you accept it."
 msgstr ""
@@ -5911,47 +6451,15 @@ msgstr ""
 msgid "What to do"
 msgstr ""
 
-#: src/hermitcrm/templates/autopilot_proposal.html:18
-#: src/hermitcrm/templates/import_preview.html:11
-#: src/hermitcrm/templates/job.html:32
-msgid "Back"
-msgstr ""
-
-#: src/hermitcrm/templates/base.html:55
+#: src/hermitcrm/templates/base.html:57
 msgid "Main"
 msgstr ""
 
-#: src/hermitcrm/templates/base.html:57
+#: src/hermitcrm/templates/base.html:59
 msgid "To file"
 msgstr ""
 
-#: src/hermitcrm/templates/base.html:60
-#: src/hermitcrm/templates/capture.html:108
-#: src/hermitcrm/templates/tasks.html:3
-msgid "Tasks"
-msgstr ""
-
-#: src/hermitcrm/templates/base.html:62
-#: src/hermitcrm/templates/companies.html:6
-msgid "Companies"
-msgstr ""
-
-#: src/hermitcrm/templates/base.html:63 src/hermitcrm/templates/contacts.html:6
-msgid "Contacts"
-msgstr ""
-
-#: src/hermitcrm/templates/base.html:64 src/hermitcrm/templates/messages.html:3
-#: src/hermitcrm/templates/reports.html:36
-msgid "Messages"
-msgstr ""
-
-#: src/hermitcrm/templates/base.html:65 src/hermitcrm/templates/base.html:153
-#: src/hermitcrm/templates/outreach.html:4
-#: src/hermitcrm/templates/outreach.html:7
-msgid "Outreach"
-msgstr ""
-
-#: src/hermitcrm/templates/base.html:66 src/hermitcrm/templates/reports.html:42
+#: src/hermitcrm/templates/base.html:68 src/hermitcrm/templates/reports.html:42
 #: src/hermitcrm/templates/sequence_edit.html:19
 #: src/hermitcrm/templates/sequence_page.html:8
 #: src/hermitcrm/templates/sequences.html:6
@@ -5961,226 +6469,192 @@ msgstr ""
 msgid "Sequences"
 msgstr ""
 
-#: src/hermitcrm/templates/base.html:67 src/hermitcrm/templates/learning.html:6
-#: src/hermitcrm/templates/learning.html:10
-#: src/hermitcrm/templates/outreach.html:17
-#: src/hermitcrm/templates/outreach.html:397
-#: src/hermitcrm/templates/report_sections.html:139
-#: src/hermitcrm/templates/report_sections.html:153
-msgid "Learning"
-msgstr ""
-
-#: src/hermitcrm/templates/base.html:68
-#: src/hermitcrm/templates/extension.html:2
-msgid "Extension"
-msgstr ""
-
-#: src/hermitcrm/templates/base.html:69 src/hermitcrm/templates/reports.html:2
-#: src/hermitcrm/templates/reports.html:7
-msgid "Reports"
-msgstr ""
-
-#: src/hermitcrm/templates/base.html:70
+#: src/hermitcrm/templates/base.html:72
 msgid "Yours"
 msgstr ""
 
-#: src/hermitcrm/templates/base.html:75 src/hermitcrm/templates/base.html:163
+#: src/hermitcrm/templates/base.html:77 src/hermitcrm/templates/base.html:165
 #: src/hermitcrm/templates/help.html:6
 #: src/hermitcrm/templates/settings.html:237
 msgid "Help"
 msgstr ""
 
-#: src/hermitcrm/templates/base.html:78
+#: src/hermitcrm/templates/base.html:80
 msgid "Collapse the menu ([)"
 msgstr ""
 
-#: src/hermitcrm/templates/base.html:78
-msgid "Collapse menu"
-msgstr ""
-
-#: src/hermitcrm/templates/base.html:79
+#: src/hermitcrm/templates/base.html:81
 msgid "Re-read the data folder"
 msgstr ""
 
-#: src/hermitcrm/templates/base.html:79
-msgid "Reload"
-msgstr ""
-
-#: src/hermitcrm/templates/base.html:80
+#: src/hermitcrm/templates/base.html:82
 msgid "Hermit CRM is free; a tip on Ko-fi supports its development"
 msgstr ""
 
-#: src/hermitcrm/templates/base.html:80
+#: src/hermitcrm/templates/base.html:82
 #: src/hermitcrm/templates/settings.html:224
 msgid "Support Hermit"
 msgstr ""
 
-#: src/hermitcrm/templates/base.html:82
+#: src/hermitcrm/templates/base.html:84
 msgid "Restart needed."
 msgstr ""
 
-#: src/hermitcrm/templates/base.html:82
+#: src/hermitcrm/templates/base.html:84
 #, python-format
 msgid "v%(version)s is installed; this server still runs v%(running)s."
 msgstr ""
 
-#: src/hermitcrm/templates/base.html:83
+#: src/hermitcrm/templates/base.html:85
 #, python-format
 msgid ""
 "v%(version)s is installed; this server still runs v%(running)s. Restart "
 "it."
 msgstr ""
 
-#: src/hermitcrm/templates/base.html:84
+#: src/hermitcrm/templates/base.html:86
 #, python-format
 msgid "v%(version)s is available."
 msgstr ""
 
-#: src/hermitcrm/templates/base.html:84 src/hermitcrm/templates/base.html:85
+#: src/hermitcrm/templates/base.html:86 src/hermitcrm/templates/base.html:87
 msgid "What's new"
 msgstr ""
 
-#: src/hermitcrm/templates/base.html:85
+#: src/hermitcrm/templates/base.html:87
 msgid "A newer Hermit CRM has been published"
 msgstr ""
 
-#: src/hermitcrm/templates/base.html:85
+#: src/hermitcrm/templates/base.html:87
 #: src/hermitcrm/templates/settings.html:234
 #, python-format
 msgid "v%(version)s available:"
 msgstr ""
 
-#: src/hermitcrm/templates/base.html:93
+#: src/hermitcrm/templates/base.html:95
 msgid "Search companies, tags, contacts"
 msgstr ""
 
-#: src/hermitcrm/templates/base.html:93
-#: src/hermitcrm/templates/messages.html:11
-#: src/hermitcrm/templates/search.html:2 src/hermitcrm/templates/search.html:10
-#: src/hermitcrm/templates/search.html:14
-msgid "Search"
-msgstr ""
-
-#: src/hermitcrm/templates/base.html:99
+#: src/hermitcrm/templates/base.html:101
 #: src/hermitcrm/templates/dashboard.html:13
 #: src/hermitcrm/templates/yours.html:71
 msgid "Adjust"
 msgstr ""
 
-#: src/hermitcrm/templates/base.html:101
+#: src/hermitcrm/templates/base.html:103
 msgid "Ask or adjust"
 msgstr ""
 
-#: src/hermitcrm/templates/base.html:102
+#: src/hermitcrm/templates/base.html:104
 msgid "Ask about this page"
 msgstr ""
 
-#: src/hermitcrm/templates/base.html:103
+#: src/hermitcrm/templates/base.html:105
 #, python-format
 msgid "Adjust %(what)s"
 msgstr ""
 
-#: src/hermitcrm/templates/base.html:103
+#: src/hermitcrm/templates/base.html:105
 msgid "this page"
 msgstr ""
 
-#: src/hermitcrm/templates/base.html:108
+#: src/hermitcrm/templates/base.html:110
 msgid ""
 "Ask about this page (Hermit searches the whole CRM if the page is not "
 "enough)"
 msgstr ""
 
-#: src/hermitcrm/templates/base.html:109
+#: src/hermitcrm/templates/base.html:111
 msgid "Which of these companies should I follow up this week?"
 msgstr ""
 
-#: src/hermitcrm/templates/base.html:115
+#: src/hermitcrm/templates/base.html:117
 msgid "Skips this page and searches the whole CRM."
 msgstr ""
 
-#: src/hermitcrm/templates/base.html:115
+#: src/hermitcrm/templates/base.html:117
 msgid "Use this page"
 msgstr ""
 
-#: src/hermitcrm/templates/base.html:120
+#: src/hermitcrm/templates/base.html:122
 #, python-format
 msgid "All %(count)s saved"
 msgstr ""
 
-#: src/hermitcrm/templates/base.html:125
+#: src/hermitcrm/templates/base.html:127
 msgid "Asking…"
 msgstr ""
 
-#: src/hermitcrm/templates/base.html:127
+#: src/hermitcrm/templates/base.html:129
 msgid "Takes up to a few minutes; the page waits for the answer."
 msgstr ""
 
-#: src/hermitcrm/templates/base.html:132
+#: src/hermitcrm/templates/base.html:134
 #, python-format
 msgid ""
 "Describe a change. Your own agent%(label)s builds it in your data folder;"
 " every change is one commit you can undo."
 msgstr ""
 
-#: src/hermitcrm/templates/base.html:134
+#: src/hermitcrm/templates/base.html:136
 msgid "Put this in the box, then change the marked parts"
 msgstr ""
 
-#: src/hermitcrm/templates/base.html:137
+#: src/hermitcrm/templates/base.html:139
 msgid "Your request (edit freely)"
 msgstr ""
 
-#: src/hermitcrm/templates/base.html:146
+#: src/hermitcrm/templates/base.html:148
 msgid "Sample data:"
 msgstr ""
 
-#: src/hermitcrm/templates/base.html:146
+#: src/hermitcrm/templates/base.html:148
 msgid "is made up, to show what a worked account looks like."
 msgstr ""
 
-#: src/hermitcrm/templates/base.html:146
+#: src/hermitcrm/templates/base.html:148
 msgid "Remove it"
 msgstr ""
 
-#: src/hermitcrm/templates/base.html:146
+#: src/hermitcrm/templates/base.html:148
 msgid "when you are done looking."
 msgstr ""
 
-#: src/hermitcrm/templates/base.html:148
+#: src/hermitcrm/templates/base.html:150
 msgid "A file your agent writes has a problem."
 msgstr ""
 
-#: src/hermitcrm/templates/base.html:148
+#: src/hermitcrm/templates/base.html:150
 msgid "Where Hermit cannot use a file it keeps what it read before."
 msgstr ""
 
-#: src/hermitcrm/templates/base.html:148
+#: src/hermitcrm/templates/base.html:150
 #: src/hermitcrm/templates/dashboard.html:24
 msgid "Paste these lines to your agent, or run"
 msgstr ""
 
-#: src/hermitcrm/templates/base.html:152
+#: src/hermitcrm/templates/base.html:154
 #, python-format
 msgid "Mailbox %(box)s is paused."
 msgstr ""
 
-#: src/hermitcrm/templates/base.html:152
+#: src/hermitcrm/templates/base.html:154
 msgid "Email sending is paused."
 msgstr ""
 
-#: src/hermitcrm/templates/base.html:153
+#: src/hermitcrm/templates/base.html:155
 #: src/hermitcrm/templates/outreach.html:93
 msgid "Settings > Sending"
 msgstr ""
 
-#: src/hermitcrm/templates/base.html:156
+#: src/hermitcrm/templates/base.html:158
 #, python-format
 msgid "%(count)s company is in a stage that is not in Settings:"
 msgid_plural "%(count)s companies are in a stage that is not in Settings:"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/hermitcrm/templates/base.html:158
+#: src/hermitcrm/templates/base.html:160
 #, python-format
 msgid ""
 "They stay as they are, off the board. Add the stage back in <a "
@@ -6699,12 +7173,6 @@ msgid "matching &ldquo;%(query)s&rdquo;"
 msgstr ""
 
 #: src/hermitcrm/templates/companies.html:9
-#: src/hermitcrm/templates/company_new.html:3
-#: src/hermitcrm/templates/company_new.html:5
-msgid "New company"
-msgstr ""
-
-#: src/hermitcrm/templates/companies.html:9
 #: src/hermitcrm/templates/contacts.html:9
 #: src/hermitcrm/templates/import.html:3
 #: src/hermitcrm/templates/learning.html:81
@@ -7090,10 +7558,6 @@ msgstr ""
 msgid ""
 "No phone number yet. <a href=\"?edit=1#details\">Add one</a> to save it "
 "too."
-msgstr ""
-
-#: src/hermitcrm/templates/contact.html:83
-msgid "Close"
 msgstr ""
 
 #: src/hermitcrm/templates/contact.html:85
@@ -8531,17 +8995,9 @@ msgstr ""
 msgid "This page refreshes itself every %(seconds)s seconds."
 msgstr ""
 
-#: src/hermitcrm/templates/job.html:21
-msgid "Failed"
-msgstr ""
-
 #: src/hermitcrm/templates/job.html:21 src/hermitcrm/templates/job.html:24
 #, python-format
 msgid "after %(steps)s"
-msgstr ""
-
-#: src/hermitcrm/templates/job.html:24
-msgid "Interrupted"
 msgstr ""
 
 #: src/hermitcrm/templates/job.html:31
@@ -9428,12 +9884,6 @@ msgstr ""
 #: src/hermitcrm/templates/settings.html:294
 #: src/hermitcrm/templates/settings.html:357
 msgid "App password"
-msgstr ""
-
-#: src/hermitcrm/templates/mailboxes.html:16
-#: src/hermitcrm/templates/sequences.html:88
-#: src/hermitcrm/templates/sequences.html:97
-msgid "Actions"
 msgstr ""
 
 #: src/hermitcrm/templates/mailboxes.html:20
@@ -12642,11 +13092,6 @@ msgstr ""
 #: src/hermitcrm/templates/sequences.html:88
 #: src/hermitcrm/templates/sequences.html:94
 msgid "Step"
-msgstr ""
-
-#: src/hermitcrm/templates/sequences.html:88
-#: src/hermitcrm/templates/sequences.html:95
-msgid "Next"
 msgstr ""
 
 #: src/hermitcrm/templates/sequences.html:94

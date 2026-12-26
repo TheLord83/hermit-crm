@@ -18,6 +18,8 @@ catalog the app reads (i18n.py, docs/i18n.md)."""
 
 from __future__ import annotations
 
+import ast
+import json
 import re
 import struct
 from pathlib import Path
@@ -272,3 +274,75 @@ def test_every_po_has_a_compiled_mo():
         assert mo.is_file(), f"{po} has no compiled {mo.name}"
         assert mo.stat().st_mtime >= po.stat().st_mtime, \
             f"{mo} is older than {po}: run `uv run pybabel compile -d src/hermitcrm/locales`"
+
+
+# ----------------------------------------------------------- the scripts' text
+
+
+STATIC = Path(__file__).resolve().parent.parent / "src" / "hermitcrm" / "static"
+BOOKMARKLETS = {"i18n.js", "bookmarklet.js", "conversation-bookmarklet.js"}
+JS_T_CALL = re.compile(r"""\bt\(\s*(['"])((?:\\.|(?!\1).)*)\1""")
+
+
+JS_LITERAL = re.compile(r"""(['"])((?:\\.|(?!\1).)*)\1""")
+
+
+def join_js_literals(source: str) -> str:
+    """`"a " + "b"` becomes one literal, the way the browser reads it."""
+    matches = list(JS_LITERAL.finditer(source))
+    out, at = [], 0
+    i = 0
+    while i < len(matches):
+        first = matches[i]
+        value = ast.literal_eval(first.group(0))
+        end = first.end()
+        while i + 1 < len(matches) and re.fullmatch(r"\s*\+\s*", source[end:matches[i + 1].start()]):
+            i += 1
+            value += ast.literal_eval(matches[i].group(0))
+            end = matches[i].end()
+        out.append(source[at:first.start()])
+        out.append(json.dumps(value))
+        at = end
+        i += 1
+    out.append(source[at:])
+    return "".join(out)
+
+
+def js_t_strings() -> set[str]:
+    """Every literal the static scripts pass to t()."""
+    found = set()
+    for path in sorted(STATIC.glob("*.js")):
+        if path.name in BOOKMARKLETS:
+            continue
+        source = path.read_text(encoding="utf-8")
+        source = re.sub(r"/\*.*?\*/", " ", source, flags=re.S)
+        source = re.sub(r"(?m)//.*$", " ", source)
+        for quote, text in JS_T_CALL.findall(join_js_literals(source)):
+            found.add(ast.literal_eval(quote + text + quote))
+    return found
+
+
+def test_every_string_the_scripts_print_is_in_the_catalog():
+    """static/*.js calls t("...") — the msgid has to be in i18n.JS_STRINGS, or
+    the page carries no translation for it (docs/i18n.md)."""
+    missing = sorted(js_t_strings() - set(i18n.JS_STRINGS))
+    assert not missing, f"add to i18n.JS_STRINGS: {missing}"
+
+
+def test_every_string_the_scripts_print_has_a_german_line():
+    if not (LOCALES / "de" / "LC_MESSAGES" / "messages.mo").is_file():
+        pytest.skip("no German catalog yet")
+    catalog = i18n._catalog(str(LOCALES), "de")
+    known = getattr(catalog, "_catalog", {})
+    missing = sorted(s for s in i18n.JS_STRINGS if s and s not in known)
+    assert not missing, f"no German entry in the catalog for: {missing}"
+
+
+def test_the_page_carries_the_scripts_dictionary(tmp_path):
+    _, _, client = demo(tmp_path)
+    page = client.get("/settings").text
+    assert '<script type="application/json" id="i18n">' in page
+    assert "/static/i18n.js" in page
+    match = re.search(r'<script type="application/json" id="i18n">(.*?)</script>', page, re.S)
+    carried = json.loads(match.group(1))
+    assert set(carried) == {s for s in i18n.JS_STRINGS if s}
